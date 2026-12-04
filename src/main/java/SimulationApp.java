@@ -43,7 +43,7 @@ public class SimulationApp {
         // check static
         File checker = new File(STATIC_FILENAME);
         if(!checker.exists()){
-            System.err.println("Dynamic file does not exist");
+            System.err.println("Static file does not exist");
             System.exit(1);
         }
         //check dynamic
