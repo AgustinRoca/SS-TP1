@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Check Python scripts compile
+        run: python -m compileall -q visualization
+      - name: Compile
+        run: make compile
+      - name: Generate particles and find neighbours
+        run: make generateFiles simulationApp N=200 L=20 r=0.25 rc=1
+      - name: Measure times for a small range of N
+        run: |
+          make testmns minN=50 maxN=53 L=20 r=0.25 rc=1
+          make timegraph minN=50 maxN=52 L=20 r=0.25 rc=1
+      - name: Plot results (headless)
+        env:
+          MPLBACKEND: Agg
+        working-directory: visualization/matplot
+        run: |
+          python visualizer.py 1
+          python testmnsVisualizer.py
+          python graph.py
