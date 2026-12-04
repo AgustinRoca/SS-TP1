@@ -4,7 +4,7 @@ compile:
 	mkdir -p out
 	javac src/main/java/*.java -d out
 clean:
-	rm -r out
+	rm -rf out
 
 ifneq ($(minN),)
 override minN := -DminN=$(minN)
@@ -28,7 +28,7 @@ ifneq ($(dataPath),)
 override dataPath := -DdataPath="$(dataPath)"
 endif
 ifneq ($(dataFilename),)
-override dataFilename := -DdataFilenam="$(dataFilename)"
+override dataFilename := -DdataFilename="$(dataFilename)"
 endif
 ifneq ($(dynamicFilename),)
 override dynamicFilename := -DdynamicFilename=$(dynamicFilename)
@@ -68,7 +68,7 @@ testmns_visualizer:
 timegraph_visualizer:
 	@bash -c "cd visualization/matplot;source .env/bin/activate;python graph.py"
 
-make all_timegraph:compile timegraph timegraph_visualizer
+all_timegraph:compile timegraph timegraph_visualizer
 
 timegraph2:
 	java $(minN) $(maxN) $(N) $(rc) $(r) $(L) $(dataPath) $(dataFilename) $(NStep) -cp out TimeGraph2
@@ -76,5 +76,5 @@ timegraph2:
 timegraph2_visualizer:
 	@bash -c "cd visualization/matplot;source .env/bin/activate;python graph2.py"
 
-make all_timegraph2:compile timegraph2 timegraph2_visualizer
+all_timegraph2:compile timegraph2 timegraph2_visualizer
 
