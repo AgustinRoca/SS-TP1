@@ -46,11 +46,13 @@ def show_particles(particleid = -1):
 
 # finish this
 def onclick(event):
+    if event.xdata is None or event.ydata is None:
+        return
     particle_found = False
     for ind, p in enumerate(sim_data.particles):
         pid = ind + 1
         dist = (event.xdata - p.x) ** 2 + (event.ydata - p.y) ** 2
-        if dist <= p.r:
+        if dist <= p.r ** 2:
             particle_found = True
             show_particles(pid)
         
