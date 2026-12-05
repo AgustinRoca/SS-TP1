@@ -10,7 +10,8 @@ Autores (según el historial de git): Agustín Roca ([@AgustinRoca](https://gith
 [@gbarbieripederiva](https://github.com/gbarbieripederiva). El repositorio original es
 [JulianNeuss/2021-SDS-TP1](https://github.com/JulianNeuss/2021-SDS-TP1).
 
-**Estado:** trabajo práctico terminado, no se mantiene.
+**Estado:** trabajo práctico terminado, no se mantiene. En 2026 se corrigió el tamaño mínimo de celda (antes se
+usaba `rc + r` y se perdían vecinos), así que los resultados no coinciden exactamente con los entregados en 2021.
 
 ## Requisitos
 
@@ -28,7 +29,8 @@ make generateFiles N=200 L=20 r=0.25 rc=1    # genera data/static.txt y data/dyn
 make simulationApp                           # calcula vecinos y escribe data/output.txt
 ```
 
-Parámetros de `simulationApp`: `M` (celdas por lado; por defecto se calcula a partir de `L`, `r` y `rc`),
+Parámetros de `simulationApp`: `M` (celdas por lado; por defecto el mayor M con `L/M >= rc + 2r`, ya que dos
+partículas son vecinas si sus bordes están a menos de `rc`),
 `periodicBorder=true|false`, `staticFilename`, `dynamicFilename` y `outputFilename`.
 
 Mediciones de tiempo:

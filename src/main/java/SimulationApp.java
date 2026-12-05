@@ -77,7 +77,7 @@ public class SimulationApp {
         int matrixRowsAndColumns;
         if(!ismsetted){
             matrixRowsAndColumns = (int) Math.floor(
-                    staticParser.getMatrixSide()/(maxRadius +  staticParser.getParticlePropertyList().get(0) )
+                    staticParser.getMatrixSide()/(staticParser.getParticlePropertyList().get(0) + 2 * maxRadius)
             );
         }else{
             matrixRowsAndColumns = M;

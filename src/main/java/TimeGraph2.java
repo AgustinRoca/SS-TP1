@@ -71,7 +71,7 @@ public class TimeGraph2 {
         List<TestResult> bruteForce = new ArrayList<>();
         {
             Set<Particle> particles = new HashSet<>(ParticleGenerator.generate(N,minValues,maxValues));
-            for (int m = 1; m < matrixSide/(rc + radius);m++){
+            for (int m = 1; m <= matrixSide/(rc + 2 * radius);m++){
                 long millisSum = 0;
                 long millisMax = 0;
                 long millisMin = 0;
@@ -103,10 +103,7 @@ public class TimeGraph2 {
             }
         }
         {
-            int M = (int)Math.floor(matrixSide/(rc + radius));
-            if(M == matrixSide/(rc + radius)){
-                M--;
-            }
+            int M = (int)Math.floor(matrixSide/(rc + 2 * radius));
             for (int n = minParticles; n <= maxParticles; n+=NStep){
                 Set<Particle> particles = new HashSet<>(ParticleGenerator.generate(n,minValues,maxValues));
                 long millisSum = 0;

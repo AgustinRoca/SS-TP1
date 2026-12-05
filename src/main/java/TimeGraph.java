@@ -59,7 +59,7 @@ public class TimeGraph {
         List<TestResult> results = new ArrayList<>();
         for (int n = minParticles; n < maxParticles; n++){
             Set<Particle> particles = new HashSet<>(ParticleGenerator.generate(n,minValues,maxValues));
-            for (int m = 1; m < matrixSide/(rc + radius);m++){
+            for (int m = 1; m <= matrixSide/(rc + 2 * radius);m++){
                 long millisSum = 0;
                 long millisMax = 0;
                 long millisMin = 0;

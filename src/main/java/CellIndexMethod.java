@@ -12,8 +12,15 @@ public class CellIndexMethod {
 
         double cellSize = matrixSize/matrixRowsAndColumns;
 
-        if(cellSize <= interactionRadius){
-            throw new IllegalArgumentException("The condition L/M > rc is not met");
+        // Particles are neighbours when their borders are within rc, so their centres can be rc + 2r apart:
+        // cells must be at least that wide for the 8 surrounding cells to hold every neighbour.
+        double maxRadius = 0;
+        for (Particle particle : particles){
+            maxRadius = Math.max(maxRadius, particle.getRadius());
+        }
+        if(cellSize + 1e-9 < interactionRadius + 2 * maxRadius){
+            throw new IllegalArgumentException("The condition L/M >= rc + 2r is not met (L/M: " + cellSize
+                    + ", rc + 2r: " + (interactionRadius + 2 * maxRadius) + ")");
         }
 
         ArrayList<ArrayList<Set<Particle>>> particlesMatrix = initializeMatrix(matrixRowsAndColumns, matrixRowsAndColumns);

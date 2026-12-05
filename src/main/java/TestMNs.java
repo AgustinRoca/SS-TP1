@@ -58,13 +58,13 @@ public class TestMNs {
         List<TestResult> results = new ArrayList<>();
         for (int n = minParticles; n < maxParticles; n++){
             Set<Particle> particles = new HashSet<>(ParticleGenerator.generate(n,minValues,maxValues));
-            for (int m = 1; m < matrixSide/(rc + radius);m++){
+            for (int m = 1; m <= matrixSide/(rc + 2 * radius);m++){
                 long startMillis = System.currentTimeMillis();
                 CellIndexMethod.findNeighbours(particles,matrixSide,m,rc,false);
                 long endMillis = System.currentTimeMillis();
                 results.add(new TestResult(
                         n, m,
-                        ((double) n)/matrixSide,
+                        ((double) n)/(matrixSide * matrixSide),
                         endMillis - startMillis
                 ));
             }
